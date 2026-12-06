@@ -1,0 +1,58 @@
+{
+  "policy": {
+    "paidFallback": false,
+    "requireRealOutput": true
+  },
+  "engines": [
+    {
+      "id": "comfyui",
+      "repo": "https://github.com/comfyanonymous/ComfyUI",
+      "role": "orchestration"
+    },
+    {
+      "id": "wan",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "role": "video"
+    },
+    {
+      "id": "ltx",
+      "repo": "https://github.com/Lightricks/LTX-Video",
+      "role": "video"
+    },
+    {
+      "id": "liveportrait",
+      "repo": "https://github.com/KwaiVGI/LivePortrait",
+      "role": "portrait"
+    },
+    {
+      "id": "musetalk",
+      "repo": "https://github.com/TMElyralab/MuseTalk",
+      "role": "lipsync"
+    },
+    {
+      "id": "piper",
+      "repo": "https://github.com/OHF-Voice/piper1-gpl",
+      "role": "voice"
+    },
+    {
+      "id": "blender",
+      "repo": "https://github.com/blender/blender",
+      "role": "3d"
+    },
+    {
+      "id": "opencv",
+      "repo": "https://github.com/opencv/opencv",
+      "role": "effects"
+    },
+    {
+      "id": "ffmpeg",
+      "repo": "https://github.com/FFmpeg/FFmpeg",
+      "role": "editing"
+    },
+    {
+      "id": "audacity",
+      "repo": "https://github.com/audacity/audacity",
+      "role": "audio"
+    }
+  ]
+}
