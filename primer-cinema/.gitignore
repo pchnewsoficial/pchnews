@@ -1,0 +1,5 @@
+vendor/
+output/
+__pycache__/
+.venv/
+models/
