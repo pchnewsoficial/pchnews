@@ -10,19 +10,99 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
+      adCampaignAccess: {
+        Row: {
+          campaignId: string
+          createdAtMs: number
+          expiresAtMs: number | null
+          id: string
+          revokedAtMs: number | null
+          tokenHash: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaignId: string
+          createdAtMs?: number
+          expiresAtMs?: number | null
+          id: string
+          revokedAtMs?: number | null
+          tokenHash: string
+        }
+        Update: {
+          campaignId?: string
+          createdAtMs?: number
+          expiresAtMs?: number | null
+          id?: string
+          revokedAtMs?: number | null
+          tokenHash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "adCampaignAccess_campaignId_fkey"
+            columns: ["campaignId"]
+            isOneToOne: false
+            referencedRelation: "adCampaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      adCampaignEvents: {
+        Row: {
+          campaignId: string
+          deviceType: string | null
+          eventType: string
+          id: string
+          occurredAtMs: number
+          referrer: string | null
+          visitorHash: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          campaignId: string
+          deviceType?: string | null
+          eventType: string
+          id: string
+          occurredAtMs?: number
+          referrer?: string | null
+          visitorHash?: string | null
+        }
+        Update: {
+          campaignId?: string
+          deviceType?: string | null
+          eventType?: string
+          id?: string
+          occurredAtMs?: number
+          referrer?: string | null
+          visitorHash?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "adCampaignEvents_campaignId_fkey"
+            columns: ["campaignId"]
+            isOneToOne: false
+            referencedRelation: "adCampaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       adCampaigns: {
         Row: {
           adType: string
           advertiserId: string
+          city: string | null
+          country: string | null
           createdAtMs: number
           creativeUrl: string | null
+          destinationUrl: string | null
           endsAtMs: number | null
           id: string
           name: string
+          placementId: string
+          priority: number
           region: string | null
           startsAtMs: number | null
           state: string | null
@@ -30,14 +110,20 @@ export type Database = {
           targetScope: string
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           adType: string
           advertiserId: string
+          city?: string | null
+          country?: string | null
           createdAtMs?: number
           creativeUrl?: string | null
+          destinationUrl?: string | null
           endsAtMs?: number | null
           id: string
           name: string
+          placementId?: string
+          priority?: number
           region?: string | null
           startsAtMs?: number | null
           state?: string | null
@@ -48,11 +134,16 @@ export type Database = {
         Update: {
           adType?: string
           advertiserId?: string
+          city?: string | null
+          country?: string | null
           createdAtMs?: number
           creativeUrl?: string | null
+          destinationUrl?: string | null
           endsAtMs?: number | null
           id?: string
           name?: string
+          placementId?: string
+          priority?: number
           region?: string | null
           startsAtMs?: number | null
           state?: string | null
@@ -77,11 +168,12 @@ export type Database = {
           business: string
           city: string | null
           consentAtMs: number | null
-          creativeNeed: string
-          creativeUrl: string | null
           contact: string
           contactName: string | null
           createdAtMs: number
+          creativeNeed: string
+          creativeUrl: string | null
+          destinationUrl: string | null
           email: string | null
           id: string
           message: string
@@ -93,17 +185,19 @@ export type Database = {
           status: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           adType?: string | null
           budget?: string | null
           business: string
           city?: string | null
           consentAtMs?: number | null
-          creativeNeed?: string
-          creativeUrl?: string | null
           contact: string
           contactName?: string | null
           createdAtMs: number
+          creativeNeed?: string
+          creativeUrl?: string | null
+          destinationUrl?: string | null
           email?: string | null
           id: string
           message: string
@@ -121,11 +215,12 @@ export type Database = {
           business?: string
           city?: string | null
           consentAtMs?: number | null
-          creativeNeed?: string
-          creativeUrl?: string | null
           contact?: string
           contactName?: string | null
           createdAtMs?: number
+          creativeNeed?: string
+          creativeUrl?: string | null
+          destinationUrl?: string | null
           email?: string | null
           id?: string
           message?: string
@@ -154,6 +249,7 @@ export type Database = {
           updatedAtMs: number
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           company: string
@@ -194,6 +290,7 @@ export type Database = {
           sponsoredPriceCents: number | null
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           currency?: string
           enabled?: boolean
@@ -225,6 +322,7 @@ export type Database = {
           createdAtMs: number
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actorName: string
@@ -259,6 +357,7 @@ export type Database = {
         Row: {
           author: string
           authorOpenId: string | null
+          authorProfileSlug: string | null
           bodyHtml: string
           canonicalUrl: string | null
           category: string
@@ -267,7 +366,8 @@ export type Database = {
           country: string | null
           createdAt: string
           date: string
-          editorialChecklist: Json
+          editionNumber: number | null
+          editorialChecklist: NonNullable<Json>
           editorialNotes: string | null
           featured: boolean
           focusKeyword: string | null
@@ -276,6 +376,7 @@ export type Database = {
           imageAlt: string | null
           keyTakeaway: string | null
           language: string
+          legacyViews: number
           metaDescription: string | null
           noindex: boolean
           ogDescription: string | null
@@ -298,9 +399,11 @@ export type Database = {
           views: number
           youtubeUrl: string | null
         }
+        ComputedFields: never
         Insert: {
           author: string
           authorOpenId?: string | null
+          authorProfileSlug?: string | null
           bodyHtml: string
           canonicalUrl?: string | null
           category: string
@@ -309,7 +412,8 @@ export type Database = {
           country?: string | null
           createdAt?: string
           date: string
-          editorialChecklist?: Json
+          editionNumber?: number | null
+          editorialChecklist?: NonNullable<Json>
           editorialNotes?: string | null
           featured?: boolean
           focusKeyword?: string | null
@@ -318,6 +422,7 @@ export type Database = {
           imageAlt?: string | null
           keyTakeaway?: string | null
           language?: string
+          legacyViews?: number
           metaDescription?: string | null
           noindex?: boolean
           ogDescription?: string | null
@@ -343,6 +448,7 @@ export type Database = {
         Update: {
           author?: string
           authorOpenId?: string | null
+          authorProfileSlug?: string | null
           bodyHtml?: string
           canonicalUrl?: string | null
           category?: string
@@ -351,7 +457,8 @@ export type Database = {
           country?: string | null
           createdAt?: string
           date?: string
-          editorialChecklist?: Json
+          editionNumber?: number | null
+          editorialChecklist?: NonNullable<Json>
           editorialNotes?: string | null
           featured?: boolean
           focusKeyword?: string | null
@@ -360,6 +467,7 @@ export type Database = {
           imageAlt?: string | null
           keyTakeaway?: string | null
           language?: string
+          legacyViews?: number
           metaDescription?: string | null
           noindex?: boolean
           ogDescription?: string | null
@@ -387,12 +495,22 @@ export type Database = {
       columnistInvites: {
         Row: {
           acceptedAtMs: number | null
+          confidentialityAcceptedAtMs: number | null
+          confidentialityVersion: string | null
           createdAtMs: number
           email: string
           expiresAtMs: number
           id: string
           invitedByOpenId: string | null
+          manualReleasedAtMs: number | null
+          manualReleasedByOpenId: string | null
+          manualReleaseReason: string | null
           name: string
+          openedAtMs: number | null
+          openedIp: string | null
+          openedUserAgent: string | null
+          partnershipAcceptedAtMs: number | null
+          partnershipVersion: string | null
           responsibilityAcceptedAtMs: number | null
           responsibilityAcceptedIp: string | null
           responsibilityAcceptedTermsId: string | null
@@ -400,17 +518,32 @@ export type Database = {
           responsibilityVersion: string | null
           revokedAtMs: number | null
           role: string
+          slug: string | null
           status: string
+          termsAcceptedIp: string | null
+          termsAcceptedTermsId: string | null
+          termsAcceptedUserAgent: string | null
           tokenHash: string
         }
+        ComputedFields: never
         Insert: {
           acceptedAtMs?: number | null
+          confidentialityAcceptedAtMs?: number | null
+          confidentialityVersion?: string | null
           createdAtMs: number
           email: string
           expiresAtMs: number
           id: string
           invitedByOpenId?: string | null
+          manualReleasedAtMs?: number | null
+          manualReleasedByOpenId?: string | null
+          manualReleaseReason?: string | null
           name: string
+          openedAtMs?: number | null
+          openedIp?: string | null
+          openedUserAgent?: string | null
+          partnershipAcceptedAtMs?: number | null
+          partnershipVersion?: string | null
           responsibilityAcceptedAtMs?: number | null
           responsibilityAcceptedIp?: string | null
           responsibilityAcceptedTermsId?: string | null
@@ -418,17 +551,31 @@ export type Database = {
           responsibilityVersion?: string | null
           revokedAtMs?: number | null
           role?: string
+          slug?: string | null
           status?: string
+          termsAcceptedIp?: string | null
+          termsAcceptedTermsId?: string | null
+          termsAcceptedUserAgent?: string | null
           tokenHash: string
         }
         Update: {
           acceptedAtMs?: number | null
+          confidentialityAcceptedAtMs?: number | null
+          confidentialityVersion?: string | null
           createdAtMs?: number
           email?: string
           expiresAtMs?: number
           id?: string
           invitedByOpenId?: string | null
+          manualReleasedAtMs?: number | null
+          manualReleasedByOpenId?: string | null
+          manualReleaseReason?: string | null
           name?: string
+          openedAtMs?: number | null
+          openedIp?: string | null
+          openedUserAgent?: string | null
+          partnershipAcceptedAtMs?: number | null
+          partnershipVersion?: string | null
           responsibilityAcceptedAtMs?: number | null
           responsibilityAcceptedIp?: string | null
           responsibilityAcceptedTermsId?: string | null
@@ -436,7 +583,11 @@ export type Database = {
           responsibilityVersion?: string | null
           revokedAtMs?: number | null
           role?: string
+          slug?: string | null
           status?: string
+          termsAcceptedIp?: string | null
+          termsAcceptedTermsId?: string | null
+          termsAcceptedUserAgent?: string | null
           tokenHash?: string
         }
         Relationships: []
@@ -445,42 +596,55 @@ export type Database = {
         Row: {
           beat: string
           bio: string
+          commercialApproved: boolean
           facebook: string
           instagram: string
           linkedin: string
           name: string
           openId: string | null
           photo: string
+          productsJson: NonNullable<Json>
           slug: string
+          tiktok: string
           updatedAt: string
+          website: string
           x: string
           youtube: string
         }
+        ComputedFields: never
         Insert: {
           beat: string
           bio: string
+          commercialApproved?: boolean
           facebook: string
           instagram: string
           linkedin: string
           name: string
           openId?: string | null
           photo: string
+          productsJson?: NonNullable<Json>
           slug: string
+          tiktok?: string
           updatedAt?: string
+          website?: string
           x: string
           youtube?: string
         }
         Update: {
           beat?: string
           bio?: string
+          commercialApproved?: boolean
           facebook?: string
           instagram?: string
           linkedin?: string
           name?: string
           openId?: string | null
           photo?: string
+          productsJson?: NonNullable<Json>
           slug?: string
+          tiktok?: string
           updatedAt?: string
+          website?: string
           x?: string
           youtube?: string
         }
@@ -498,6 +662,7 @@ export type Database = {
           userOpenId: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           acceptedAtMs: number
           acceptedIp?: string | null
@@ -549,6 +714,7 @@ export type Database = {
           status: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           articleId: string
           createdAtMs: number
@@ -581,6 +747,31 @@ export type Database = {
           },
         ]
       }
+      editorialAgentAccess: {
+        Row: {
+          agentId: string
+          enabled: boolean
+          id: string
+          role: string
+          updatedAtMs: number
+        }
+        ComputedFields: never
+        Insert: {
+          agentId: string
+          enabled?: boolean
+          id: string
+          role: string
+          updatedAtMs: number
+        }
+        Update: {
+          agentId?: string
+          enabled?: boolean
+          id?: string
+          role?: string
+          updatedAtMs?: number
+        }
+        Relationships: []
+      }
       editorialAgentRuns: {
         Row: {
           actorOpenId: string
@@ -593,6 +784,7 @@ export type Database = {
           outputJson: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           actorOpenId: string
           agentId: string
@@ -637,6 +829,7 @@ export type Database = {
           note: string | null
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           actorOpenId: string
           agentRunId: string
@@ -682,6 +875,7 @@ export type Database = {
           score: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           actorOpenId: string
           articleId: string
@@ -727,6 +921,7 @@ export type Database = {
           status: string
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           beat?: string | null
           createdAtMs: number
@@ -765,7 +960,7 @@ export type Database = {
           assignedToOpenId: string | null
           briefing: string
           category: string
-          checklistJson: Json
+          checklistJson: NonNullable<Json>
           createdAtMs: number
           createdByName: string | null
           createdByOpenId: string
@@ -773,12 +968,13 @@ export type Database = {
           id: string
           plannedPublishAtMs: number | null
           priority: string
-          sourcesJson: Json
+          sourcesJson: NonNullable<Json>
           status: string
           tags: string
           title: string
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           angle?: string
           articleId?: string | null
@@ -786,7 +982,7 @@ export type Database = {
           assignedToOpenId?: string | null
           briefing?: string
           category?: string
-          checklistJson?: Json
+          checklistJson?: NonNullable<Json>
           createdAtMs: number
           createdByName?: string | null
           createdByOpenId: string
@@ -794,7 +990,7 @@ export type Database = {
           id: string
           plannedPublishAtMs?: number | null
           priority?: string
-          sourcesJson?: Json
+          sourcesJson?: NonNullable<Json>
           status?: string
           tags?: string
           title: string
@@ -807,7 +1003,7 @@ export type Database = {
           assignedToOpenId?: string | null
           briefing?: string
           category?: string
-          checklistJson?: Json
+          checklistJson?: NonNullable<Json>
           createdAtMs?: number
           createdByName?: string | null
           createdByOpenId?: string
@@ -815,7 +1011,7 @@ export type Database = {
           id?: string
           plannedPublishAtMs?: number | null
           priority?: string
-          sourcesJson?: Json
+          sourcesJson?: NonNullable<Json>
           status?: string
           tags?: string
           title?: string
@@ -844,6 +1040,7 @@ export type Database = {
           status: string
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           approvedByOpenId?: string | null
           articleId: string
@@ -898,6 +1095,7 @@ export type Database = {
           status: string
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           articleId?: string | null
           assignedToOpenId?: string | null
@@ -950,29 +1148,30 @@ export type Database = {
         Row: {
           actorOpenId: string
           articleId: string
-          contextJson: Json
+          contextJson: NonNullable<Json>
           createdAtMs: number
           fetchedAtMs: number
           id: string
-          providersJson: Json
+          providersJson: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           actorOpenId: string
           articleId: string
-          contextJson?: Json
+          contextJson?: NonNullable<Json>
           createdAtMs: number
           fetchedAtMs: number
           id: string
-          providersJson?: Json
+          providersJson?: NonNullable<Json>
         }
         Update: {
           actorOpenId?: string
           articleId?: string
-          contextJson?: Json
+          contextJson?: NonNullable<Json>
           createdAtMs?: number
           fetchedAtMs?: number
           id?: string
-          providersJson?: Json
+          providersJson?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -983,6 +1182,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      editorialSubthemes: {
+        Row: {
+          active: boolean
+          createdAt: string
+          id: string
+          label: string
+          parentCategory: string
+          slug: string
+          sortOrder: number
+          updatedAt: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          createdAt?: string
+          id?: string
+          label: string
+          parentCategory?: string
+          slug: string
+          sortOrder?: number
+          updatedAt?: string
+        }
+        Update: {
+          active?: boolean
+          createdAt?: string
+          id?: string
+          label?: string
+          parentCategory?: string
+          slug?: string
+          sortOrder?: number
+          updatedAt?: string
+        }
+        Relationships: []
       }
       editorialTerms: {
         Row: {
@@ -996,6 +1229,7 @@ export type Database = {
           title: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           contentHash?: string | null
@@ -1033,6 +1267,7 @@ export type Database = {
           pautaId: string | null
           toStatus: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actorName?: string | null
@@ -1091,6 +1326,7 @@ export type Database = {
           status: string
           updatedAtMs: number
         }
+        ComputedFields: never
         Insert: {
           amountCents: number
           checkoutSessionId?: string | null
@@ -1173,6 +1409,7 @@ export type Database = {
           visibilitySubregion: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           city: string
@@ -1266,6 +1503,7 @@ export type Database = {
           updatedAtMs: number
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           createdAtMs?: number
           description?: string | null
@@ -1304,6 +1542,7 @@ export type Database = {
           role: string
           updatedAt: string
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           email?: string | null
@@ -1335,6 +1574,7 @@ export type Database = {
           viewedAtMs: number
           visitorId: string
         }
+        ComputedFields: never
         Insert: {
           articleId: string
           id: string
@@ -1366,7 +1606,11 @@ export type Database = {
         Args: { p_article_id: string; p_visitor_id: string }
         Returns: Json
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      set_article_legacy_views: {
+        Args: { p_article_id: string; p_legacy_views: number }
+        Returns: Json
+      }
       set_editorial_member_role: {
         Args: { p_role: string; p_target_open_id: string }
         Returns: {
