@@ -111,7 +111,9 @@ export async function recordArticleView(articleId:string,visitorId:string,_acces
   return data as { counted: boolean; views: number };
 }
 export async function getViewAnalytics(author?:string,authorOpenId?:string,fromMs?:number,toMs?:number,accessToken?:string|null){
-  // Analytics are already behind a protected tRPC procedure; use the server-side\n  // Supabase client here so the dashboard always reads the current database state.\n  const db = getSupabaseAdmin();
+  // Analytics are already behind a protected tRPC procedure; use the server-side
+  // Supabase client here so the dashboard always reads the current database state.
+  const db = getSupabaseAdmin();
   let q=db.from("articles").select("id,views,author,authorOpenId"); if(author)q=q.eq("author",author);if(authorOpenId)q=q.eq("authorOpenId",authorOpenId);
   const {data:arts,error:ae}=await q;if(ae)throw ae;const ids=(arts??[]).map((a:any)=>a.id);if(!ids.length)return {events:[],totals:[]};
   let eq=db.from("viewEvents").select("articleId,viewedAtMs").in("articleId",ids).order("viewedAtMs",{ascending:false});
@@ -119,7 +121,7 @@ export async function getViewAnalytics(author?:string,authorOpenId?:string,fromM
   const {data:events,error:ee}=await eq;if(ee)throw ee;
   return {events:events??[],totals:(arts??[]).map((a:any)=>({articleId:a.id,views:a.views}))};
 }
-export async function updateColumnistProfile(slug:string,profile:Omit<ColumnistProfile,"updatedAt">,accessToken?:string|null){
+export async function updateColumnistProfile(slug:string,profile:Omit<ColumnistProfile,"updatedAt"> & { openId?: string },accessToken?:string|null){
   const db=await getDb(accessToken);if(!db)throw new Error("Database unavailable");
   let products:any[]=[];
   try { products=typeof (profile as any).productsJson==="string" ? JSON.parse((profile as any).productsJson || "[]") : ((profile as any).productsJson || []); } catch { throw new Error("A configuração de produtos e serviços está inválida."); }
